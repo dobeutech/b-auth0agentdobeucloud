@@ -65,7 +65,7 @@ export default function App() {
       domain={domain}
       clientId={clientId}
       authorizationParams={{
-        redirect_uri: window.location.origin,
+        redirect_uri: import.meta.env.SSR ? undefined : window.location.origin,
       }}
     >
       <Outlet />
