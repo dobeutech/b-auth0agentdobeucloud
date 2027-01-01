@@ -18,11 +18,13 @@ A modern, production-ready template for building full-stack React applications u
 
 ### Installation
 
-Install the dependencies:
+Use Node.js 22.22.0 or newer. With nvm, run `nvm use` before installing dependencies.
 
 ```bash
-npm install
+npm ci
 ```
+
+Set `VITE_AUTH0_DOMAIN` and `VITE_AUTH0_CLIENT_ID` in your environment or a local `.env` file before development or build. Both values are public and bundled into the client.
 
 ### Development
 
@@ -36,10 +38,12 @@ Your application will be available at `http://localhost:5173`.
 
 ## Building for Production
 
-Create a production build:
+Typecheck, build, then run the server rendering test against the build.
 
 ```bash
+npm run typecheck
 npm run build
+npm test
 ```
 
 ## Deployment
@@ -49,7 +53,7 @@ npm run build
 To build and run using Docker:
 
 ```bash
-docker build -t my-app .
+docker build --build-arg VITE_AUTH0_DOMAIN --build-arg VITE_AUTH0_CLIENT_ID -t my-app .
 
 # Run the container
 docker run -p 3000:3000 my-app
